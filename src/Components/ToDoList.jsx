@@ -21,36 +21,19 @@ import FormatAlignJustifyIcon from "@mui/icons-material/FormatAlignJustify";
 // Comptents ======================
 import Task from "./Task";
 import { useState } from "react";
+import { useContext } from "react";
+import { TodosContext } from "../Contexts/todosContext";
 
 // ======================
 
 // Variables ======================
-const initialToDos = [
-  {
-    id: uuid(),
-    title: "Google Course",
-    details: "Google Course in Data Analyst Filed",
-    isCompleted: false,
-  },
-  {
-    id: uuid(),
-    title: "Go to GYM",
-    details: "Go with my brother and frends",
-    isCompleted: false,
-  },
-  {
-    id: uuid(),
-    title: "English Grammar",
-    details: "Improve my english grammar and write skills",
-    isCompleted: false,
-  },
-];
 
 export default function ToDoList() {
-  const [todos, setTodos] = useState(initialToDos);
+  const { todos, setTodos } = useContext(TodosContext);
   const [titleInput, setTitleInput] = useState("");
+
   const todosJSX = todos.map((t) => {
-    return <Task key={t.id} title={t.title} details={t.details} />;
+    return <Task key={t.id} todo={t} />;
   });
 
   function handelAddClick() {
