@@ -35,7 +35,6 @@ const initialToDos = [
 ];
 
 function App() {
-  const [count, setCount] = useState(0);
   const [todos, setTodos] = useState(initialToDos);
 
   return (
@@ -45,11 +44,11 @@ function App() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          height: "100%",
+          height: "100vh",
           width: "100vw",
           backgroundColor: "#191b16",
           textAlign: "center",
-          paddingTop: "50px",
+          padding: "100px 0",
         }}
       >
         <TodosContext.Provider value={{todos:todos, setTodos:setTodos}}>

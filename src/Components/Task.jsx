@@ -35,24 +35,26 @@ const Task = ({ todo }) => {
 
   // Handel Click Functuions :
   function handelOnCheck() {
-    const newTask = todos.map((t) => {
+    const updatedTasks = todos.map((t) => {
       if (t.id == todo.id) {
         t.isCompleted = !t.isCompleted;
       }
       return t;
     });
-    setTodos(newTask);
+    setTodos(updatedTasks);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   }
 
   function handelDeleteClick() {
-    const newList = todos.filter((to) => {
+    const updatedTasks = todos.filter((to) => {
       return to.id != todo.id;
     });
-    setTodos(newList);
+    setTodos(updatedTasks);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   }
 
   function handelEditTask() {
-    const updateTasks = todos.map((t) => {
+    const updatedTasks = todos.map((t) => {
       if (t.id == todo.id) {
         return { ...t, title: updatedTask.title, details: updatedTask.details };
       } else {
@@ -60,8 +62,9 @@ const Task = ({ todo }) => {
       }
     });
 
-    setTodos(updateTasks);
+    setTodos(updatedTasks);
     setShowEditDialog(false);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   }
 
   function hadelCloseDialog() {

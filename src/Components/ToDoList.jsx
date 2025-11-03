@@ -20,8 +20,7 @@ import FormatAlignJustifyIcon from "@mui/icons-material/FormatAlignJustify";
 
 // Comptents ======================
 import Task from "./Task";
-import { useState } from "react";
-import { useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { TodosContext } from "../Contexts/todosContext";
 
 // ======================
@@ -44,9 +43,16 @@ export default function ToDoList() {
       isCompleted: false,
     };
 
-    setTodos([...todos, newTask]);
+    const updatedTasks = [...todos, newTask];
+    setTodos(updatedTasks);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
     setTitleInput("");
   }
+
+  useEffect(()=>{
+    const storageTasks = JSON.parse(localStorage.getItem("tasks"))
+    setTodos(storageTasks)
+  }, [])
 
   return (
     <Container maxWidth={"sm"}>
