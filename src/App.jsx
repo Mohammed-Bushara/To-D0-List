@@ -6,33 +6,19 @@ import { v4 as uuid } from "uuid";
 
 import { TodosContext } from "./Contexts/todosContext";
 
-
 const theme = createTheme({
   typography: {
     fontFamily: ["Nano_Ar"],
   },
+
+  palette: {
+    primary: {
+      main: "#004d40",
+    },
+  },
 });
 
-const initialToDos = [
-  {
-    id: uuid(),
-    title: "Google Course",
-    details: "Google Course in Data Analyst Filed",
-    isCompleted: false,
-  },
-  {
-    id: uuid(),
-    title: "Go to GYM",
-    details: "Go with my brother and frends",
-    isCompleted: false,
-  },
-  {
-    id: uuid(),
-    title: "English Grammar",
-    details: "Improve my english grammar and write skills",
-    isCompleted: false,
-  },
-];
+const initialToDos = [];
 
 function App() {
   const [todos, setTodos] = useState(initialToDos);
@@ -48,10 +34,9 @@ function App() {
           width: "100vw",
           backgroundColor: "#191b16",
           textAlign: "center",
-          padding: "100px 0",
         }}
       >
-        <TodosContext.Provider value={{todos:todos, setTodos:setTodos}}>
+        <TodosContext.Provider value={{ todos: todos, setTodos: setTodos }}>
           <ToDoList />
         </TodosContext.Provider>
       </div>

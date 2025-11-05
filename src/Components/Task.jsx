@@ -12,25 +12,10 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import ModeEditOutlinedIcon from "@mui/icons-material/ModeEditOutlined";
 // =======================
 
-// Dialog ================
-import TextField from "@mui/material/TextField";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
-// =======================
-
 import { useContext } from "react";
 import { TodosContext } from "../Contexts/todosContext";
 
-const Task = ({ todo }) => {
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [showEditDialog, setShowEditDialog] = useState(false);
-  const [updatedTask, setUpdatedTask] = useState({
-    title: todo.title,
-    details: todo.details,
-  });
+const Task = ({ todo, showDelete, showEdit }) => {
   const { todos, setTodos } = useContext(TodosContext);
 
   // Handel Click Functuions :
@@ -45,110 +30,8 @@ const Task = ({ todo }) => {
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   }
 
-  function handelDeleteClick() {
-    const updatedTasks = todos.filter((to) => {
-      return to.id != todo.id;
-    });
-    setTodos(updatedTasks);
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
-  }
-
-  function handelEditTask() {
-    const updatedTasks = todos.map((t) => {
-      if (t.id == todo.id) {
-        return { ...t, title: updatedTask.title, details: updatedTask.details };
-      } else {
-        return t;
-      }
-    });
-
-    setTodos(updatedTasks);
-    setShowEditDialog(false);
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
-  }
-
-  function hadelCloseDialog() {
-    setShowDeleteDialog(false);
-  }
-
-  function handelEditDialog() {
-    setShowEditDialog(false);
-  }
   return (
     <>
-      {/* Delete Dialog */}
-      <Dialog
-        open={showDeleteDialog}
-        onClose={hadelCloseDialog}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">Delte Task!</DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            Are You sure you want to delete this task.
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={hadelCloseDialog}>Cansle</Button>
-          <Button onClick={handelDeleteClick} autoFocus>
-            Yes
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/* Delete Dialog */}
-
-      {/* Edit Dialog */}
-
-      <Dialog open={showEditDialog} onClose={handelEditDialog}>
-        <DialogTitle>Edit Task</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            Edit Your tasks and add Details for it
-          </DialogContentText>
-
-          <TextField
-            autoFocus
-            required
-            margin="dense"
-            id="name"
-            name="title"
-            label="Title"
-            type="text"
-            fullWidth
-            variant="standard"
-            value={updatedTask.title}
-            onChange={(e) => {
-              setUpdatedTask({ ...updatedTask, title: e.target.value });
-            }}
-          />
-          <TextField
-            margin="dense"
-            id="name"
-            name="details"
-            label="Details"
-            type="text"
-            fullWidth
-            variant="standard"
-            value={updatedTask.details}
-            onChange={(e) => {
-              setUpdatedTask({ ...updatedTask, details: e.target.value });
-            }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handelEditDialog}>Cancel</Button>
-          <Button
-            onClick={handelEditTask}
-            type="submit"
-            form="subscription-form"
-          >
-            Save
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/*=== Edit Dialog ===*/}
-
       <Card
         sx={{
           backgroundColor: "#123122",
@@ -162,7 +45,8 @@ const Task = ({ todo }) => {
               <Typography
                 gutterBottom
                 variant="h5"
-                style={{
+                sx={{
+                  textDecoration: todo.isCompleted ? "line-through" : "none",
                   textAlign: "left",
                   marginLeft: "8px",
                   fontWeight: "400",
@@ -207,10 +91,11 @@ const Task = ({ todo }) => {
                 />
               </IconButton>
               {/* ====== CheckIcon ====== */}
+              {/* ====== EditIcon ====== */}
               <IconButton
                 className="iconButton"
                 onClick={() => {
-                  setShowEditDialog(true);
+                  showEdit(todo);
                 }}
               >
                 <ModeEditOutlinedIcon
@@ -223,11 +108,13 @@ const Task = ({ todo }) => {
                   }}
                 />
               </IconButton>
+
+              {/* ====== EditIcon ====== */}
               {/* === DeleteIcon === */}
               <IconButton
                 className="iconButton"
                 onClick={() => {
-                  setShowDeleteDialog(true);
+                  showDelete(todo);
                 }}
               >
                 <DeleteIcon
